@@ -1,8 +1,9 @@
 [project]
 name = "mcp-aca"
 version = "0.1.0"
-description = "MCP Server for Slogan Creation - Azure Container Apps Deployment"
+description = "MCP Server Solution Accelerator for Azure Container Apps"
 readme = "README.md"
+license = {text = "MIT"}
 requires-python = ">=3.11"
 dependencies = [
     "mcp[fastmcp]>=1.0.0",

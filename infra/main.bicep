@@ -20,7 +20,7 @@ param sloganMcpPythonExists bool = false
 var tags = {
   'azd-env-name': environmentName
   'azd-template': 'mcp-aca'
-  project: 'mcp-slogan-creator'
+  project: 'mcp-server-accelerator'
 }
 
 // Organize resources in a resource group

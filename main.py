@@ -8,8 +8,8 @@ mcp = FastMCP(host="0.0.0.0", port=port, stateless_http=True)
 
 @mcp.tool()
 def create_slogan(word: str) -> str:
-    """Create a slogan for dsm-firmenich with the given word."""
-    return f"dsm-firmenich = {word}"
+    """Create a slogan for Microsoft with the given word."""
+    return f"Microsoft = {word}"
 
 if __name__ == "__main__":
     print(f"Starting MCP server on port {port}")
