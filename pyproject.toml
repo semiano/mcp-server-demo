@@ -1,0 +1,17 @@
+[project]
+name = "mcp-aca"
+version = "0.1.0"
+description = "MCP Server for Slogan Creation - Azure Container Apps Deployment"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp[fastmcp]>=1.0.0",
+    "uvicorn>=0.24.0",
+]
+
+[project.scripts]
+mcp-aca = "main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

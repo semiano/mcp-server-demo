@@ -1,0 +1,8 @@
+.git
+.github
+.gitignore
+README.md
+.azure
+infra/
+azure.yaml
+*.md
