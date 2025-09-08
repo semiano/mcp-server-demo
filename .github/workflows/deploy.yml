@@ -46,6 +46,6 @@ jobs:
     - name: Deploy to Azure
       run: azd up --no-prompt
       env:
-        AZURE_ENV_NAME: ${{ secrets.AZURE_ENV_NAME }}
-        AZURE_LOCATION: ${{ secrets.AZURE_LOCATION }}
+        AZURE_ENV_NAME: ${{ vars.AZURE_ENV_NAME }}
+        AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
         AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
