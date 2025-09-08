@@ -41,7 +41,7 @@ jobs:
         subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
         
     - name: Install Azure Developer CLI
-      uses: azure/setup-azd@v0.1.0
+      uses: Azure/setup-azd@v2
       
     - name: Deploy to Azure
       run: azd up --no-prompt
