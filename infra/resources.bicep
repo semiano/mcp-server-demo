@@ -4,7 +4,7 @@ param location string = resourceGroup().location
 @description('Tags that will be applied to all resources')
 param tags object = {}
 
-param sloganMcpPythonExists bool
+param semDemoMcpExists bool
 
 var abbrs = loadJsonContent('./abbreviations.json')
 var resourceToken = uniqueString(subscription().id, resourceGroup().id, location)
@@ -31,7 +31,7 @@ module containerRegistry 'br/public:avm/res/container-registry/registry:0.1.1' =
     publicNetworkAccess: 'Enabled'
     roleAssignments:[
       {
-        principalId: sloganMcpPythonIdentity.outputs.principalId
+        principalId: semDemoMcpIdentity.outputs.principalId
         principalType: 'ServicePrincipal'
         roleDefinitionIdOrName: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '7f951dda-4ed3-4680-a7ca-43fe172d538d')
       }
@@ -50,27 +50,27 @@ module containerAppsEnvironment 'br/public:avm/res/app/managed-environment:0.4.5
   }
 }
 
-// User assigned managed identity for the slogan MCP Python service
-module sloganMcpPythonIdentity 'br/public:avm/res/managed-identity/user-assigned-identity:0.2.1' = {
-  name: 'sloganMcpPythonidentity'
+// User assigned managed identity for the SEM Demo MCP service
+module semDemoMcpIdentity 'br/public:avm/res/managed-identity/user-assigned-identity:0.2.1' = {
+  name: 'semDemoMcpidentity'
   params: {
-    name: '${abbrs.managedIdentityUserAssignedIdentities}sloganMcpPython-${resourceToken}'
+    name: '${abbrs.managedIdentityUserAssignedIdentities}semDemoMcp-${resourceToken}'
     location: location
   }
 }
 
-module sloganMcpPythonFetchLatestImage './modules/fetch-container-image.bicep' = {
-  name: 'sloganMcpPython-fetch-image'
+module semDemoMcpFetchLatestImage './modules/fetch-container-image.bicep' = {
+  name: 'semDemoMcp-fetch-image'
   params: {
-    exists: sloganMcpPythonExists
-    name: 'slogan-mcp-python'
+    exists: semDemoMcpExists
+    name: 'sem-demo-mcp'
   }
 }
 
-module sloganMcpPython 'br/public:avm/res/app/container-app:0.8.0' = {
-  name: 'sloganMcpPython'
+module semDemoMcp 'br/public:avm/res/app/container-app:0.8.0' = {
+  name: 'semDemoMcp'
   params: {
-    name: 'slogan-mcp-python'
+    name: 'sem-demo-mcp'
     ingressTargetPort: 3000
     scaleMinReplicas: 1
     scaleMaxReplicas: 10
@@ -80,7 +80,7 @@ module sloganMcpPython 'br/public:avm/res/app/container-app:0.8.0' = {
     }
     containers: [
       {
-        image: sloganMcpPythonFetchLatestImage.outputs.?containers[?0].?image ?? 'mcr.microsoft.com/azuredocs/containerapps-helloworld:latest'
+        image: semDemoMcpFetchLatestImage.outputs.?containers[?0].?image ?? 'mcr.microsoft.com/azuredocs/containerapps-helloworld:latest'
         name: 'main'
         resources: {
           cpu: json('0.5')
@@ -93,7 +93,7 @@ module sloganMcpPython 'br/public:avm/res/app/container-app:0.8.0' = {
           }
           {
             name: 'AZURE_CLIENT_ID'
-            value: sloganMcpPythonIdentity.outputs.clientId
+            value: semDemoMcpIdentity.outputs.clientId
           }
           {
             name: 'PORT'
@@ -104,19 +104,19 @@ module sloganMcpPython 'br/public:avm/res/app/container-app:0.8.0' = {
     ]
     managedIdentities:{
       systemAssigned: false
-      userAssignedResourceIds: [sloganMcpPythonIdentity.outputs.resourceId]
+      userAssignedResourceIds: [semDemoMcpIdentity.outputs.resourceId]
     }
     registries:[
       {
         server: containerRegistry.outputs.loginServer
-        identity: sloganMcpPythonIdentity.outputs.resourceId
+        identity: semDemoMcpIdentity.outputs.resourceId
       }
     ]
     environmentResourceId: containerAppsEnvironment.outputs.resourceId
     location: location
-    tags: union(tags, { 'azd-service-name': 'slogan-mcp-python' })
+    tags: union(tags, { 'azd-service-name': 'sem-demo-mcp' })
   }
 }
 
 output AZURE_CONTAINER_REGISTRY_ENDPOINT string = containerRegistry.outputs.loginServer
-output AZURE_RESOURCE_SLOGAN_MCP_PYTHON_ID string = sloganMcpPython.outputs.resourceId
+output AZURE_RESOURCE_SEM_DEMO_MCP_ID string = semDemoMcp.outputs.resourceId

@@ -15,7 +15,7 @@ workflows:
       - azd: deploy
 
 services:
-  slogan-mcp-python:
+  sem-demo-mcp:
     project: .
     language: python
     host: containerapp

@@ -9,8 +9,8 @@ param environmentName string
 @description('Primary location for all resources')
 param location string
 
-@description('Whether the slogan MCP Python service already exists')
-param sloganMcpPythonExists bool = false
+@description('Whether the SEM Demo MCP service already exists')
+param semDemoMcpExists bool = false
 
 // Tags that should be applied to all resources.
 // 
@@ -36,10 +36,10 @@ module resources 'resources.bicep' = {
   params: {
     location: location
     tags: tags
-    sloganMcpPythonExists: sloganMcpPythonExists
+    semDemoMcpExists: semDemoMcpExists
   }
 }
 
 // Outputs for azd
 output AZURE_CONTAINER_REGISTRY_ENDPOINT string = resources.outputs.AZURE_CONTAINER_REGISTRY_ENDPOINT
-output AZURE_RESOURCE_SLOGAN_MCP_PYTHON_ID string = resources.outputs.AZURE_RESOURCE_SLOGAN_MCP_PYTHON_ID
+output AZURE_RESOURCE_SEM_DEMO_MCP_ID string = resources.outputs.AZURE_RESOURCE_SEM_DEMO_MCP_ID
